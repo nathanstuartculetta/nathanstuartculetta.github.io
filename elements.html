@@ -116,21 +116,23 @@
 									<h4>AI Evaluation &amp; Auditing Philosophy</h4>
 									<blockquote>A useful model evaluation or executive deliverable does not hide behind surface complexity. Every claim should pair a clear baseline, an auditable metric, an honest accounting of where the method breaks, and a written rationale that a peer reviewer can verify independently.</blockquote>
 
-									<h5>Sample Verification Pattern: Deterministic Check &amp; SRM Guardrail (Python)</h5>
-									<pre><code># Example guardrail pattern used across inference &amp; experimentation audits
-import math
+									<h5>Sample Verification Pattern: Chi-Square SRM Guardrail (Python / SciPy)</h5>
+									<pre><code># Guardrail pattern used in attribution-srm-audit-playbook (audit_playbook/diagnostics.py)
+from scipy.stats import chisquare
 
-def check_srm_zscore(control_n: int, variant_n: int, expected_ratio: float = 0.5) -> dict:
+def compute_srm_test(control_n: int, variant_n: int, expected_ratio: float = 0.5, alpha: float = 0.01) -> dict:
     """Flags Sample-Ratio Mismatch (SRM) before trusting A/B test conversion lift."""
     total = control_n + variant_n
-    expected_variant = total * expected_ratio
-    std_err = math.sqrt(total * expected_ratio * (1 - expected_ratio))
-    z_score = (variant_n - expected_variant) / std_err
+    stat, p_val = chisquare(
+        f_obs=[control_n, variant_n],
+        f_exp=[total * expected_ratio, total * (1.0 - expected_ratio)],
+    )
     return {
         "total_users": total,
-        "observed_variant_share": round(variant_n / total, 4),
-        "z_score": round(z_score, 3),
-        "srm_flag_99pct": abs(z_score) &gt; 2.576,
+        "variant_share_pct": round(100.0 * variant_n / total, 2),
+        "chi_square_stat": round(float(stat), 3),
+        "p_value": float(p_val),
+        "srm_detected": bool(p_val &lt; alpha),
     }</code></pre>
 								</section>
 
@@ -138,7 +140,7 @@ def check_srm_zscore(control_n: int, variant_n: int, expected_ratio: float = 0.5
 
 								<!-- Section 2: Core Domains & Technical Stack -->
 								<section>
-									<h4>AI Evaluation Domains &amp; Core Competencies</h4>
+									<h4>AI Evaluation Domains &amp; Verified Technical Stack</h4>
 									<div class="row">
 										<div class="col-6 col-12-medium">
 											<h5>LLM Post-Training &amp; Quality Assurance</h5>
@@ -151,19 +153,19 @@ def check_srm_zscore(control_n: int, variant_n: int, expected_ratio: float = 0.5
 											</ul>
 											<h5>Business, Spreadsheet &amp; Multimodal QA</h5>
 											<ul class="alt">
-												<li>Excel Financial &amp; Statistical Model Auditing</li>
-												<li>Native PowerPoint (PPTX) Slide Reconstruction</li>
+												<li>Excel Financial &amp; Statistical Model Auditing (<code>openpyxl</code>)</li>
+												<li>Native PowerPoint Reconstruction &amp; XML QA (<code>python-pptx</code>)</li>
 												<li>Visual-to-Editable QA &amp; Defensible Change Logs</li>
-												<li>Pricing, ROI Modeling &amp; GA4 / CRM Reconciliation</li>
+												<li>Pricing, ROI Modeling &amp; GA4 / GSC / CRM Reconciliation</li>
 											</ul>
 										</div>
 										<div class="col-6 col-12-medium">
 											<h5>Coding, Data &amp; Quantitative Verification</h5>
 											<ul>
-												<li>Python, PyTorch, NumPy, Matplotlib, pytest &amp; SQL</li>
-												<li>Git, CLI Verification Harnesses &amp; GitHub Actions CI</li>
+												<li>Python, PyTorch, SQL (SQLite/ANSI), Pandas, NumPy, SciPy</li>
+												<li>Matplotlib, <code>python-pptx</code>, <code>openpyxl</code>, <code>pytest</code> &amp; GitHub Actions CI</li>
 												<li>ML Inference &amp; FP16 Numerical Stability Debugging</li>
-												<li>A/B Testing, SRM Diagnostics &amp; Data Leakage Audits</li>
+												<li>A/B Testing, Chi-Square SRM, Power &amp; Data Leakage Audits</li>
 												<li>Time-Series Forecasting &amp; Statistical Inference</li>
 											</ul>
 											<h5>Remote Operations &amp; Education</h5>
@@ -180,34 +182,34 @@ def check_srm_zscore(control_n: int, variant_n: int, expected_ratio: float = 0.5
 
 								<!-- Section 3: Portfolio Benchmark Table -->
 								<section>
-									<h4>Pinned Benchmark Projects</h4>
+									<h4>Pinned Benchmark Repositories (139 Automated CI Tests Total)</h4>
 									<div class="table-wrapper">
 										<table>
 											<thead>
 												<tr>
 													<th>Repository &amp; Problem Domain</th>
 													<th>Baseline &amp; Verification Method</th>
-													<th>Headline Result</th>
+													<th>Empirically Verified Result</th>
 													<th>Links</th>
 												</tr>
 											</thead>
 											<tbody>
 												<tr>
 													<td><strong>Reproducible PyTorch ML Inference Debugger</strong><br />FP16 Stability &amp; Autograd Memory</td>
-													<td>Unpatched 3L PyTorch <code>MiniCausalTransformer</code>; <code>saved_tensors_hooks</code> + 105 unit checks</td>
-													<td>29.99 MB &rarr; 3.80 MB (&minus;87.3% peak; &minus;61.9% Step-1); 0 NaNs; 2.46x speedup</td>
+													<td>Unpatched 3L PyTorch <code>MiniCausalTransformer</code>; <code>saved_tensors_hooks</code> + 105 CI tests</td>
+													<td>29.99 MB &rarr; 3.80 MB (&minus;87.3% peak; &minus;61.9% Step-1); 0 NaNs; 1.41x&ndash;2.46x faster</td>
 													<td><a href="generic.html#project-ml-debugger">Case Study</a> &bull; <a href="https://github.com/nathanstuartculetta/ml-inference-stability-debugger" target="_blank" rel="noopener noreferrer">Repo</a></td>
 												</tr>
 												<tr>
 													<td><strong>Native PPTX Slide Reconstruction Benchmark</strong><br />Multimodal Visual-to-Editable QA</td>
-													<td>20 static technical/financial screenshots; native editability &amp; rationale rubric</td>
-													<td>&lt;75 min/slide turnaround; full Markdown change logs</td>
+													<td>20 synthetic scenarios audited by <code>python-pptx</code> XML validator + 25 CI tests</td>
+													<td>20/20 pass (190 shapes, 20 tables, 14 charts, 0 pics); 54.0 min avg SLA</td>
 													<td><a href="generic.html#project-pptx-benchmark">Case Study</a> &bull; <a href="https://github.com/nathanstuartculetta/multimodal-pptx-slide-benchmark" target="_blank" rel="noopener noreferrer">Repo</a></td>
 												</tr>
 												<tr>
 													<td><strong>Cross-Source Attribution &amp; SRM Audit Playbook</strong><br />Marketing Analytics &amp; Experimentation</td>
-													<td>Raw GA4/GSC/ad exports vs. CRM closed-won tables; chi-square SRM &amp; power checks</td>
-													<td>SRM detected (p &lt; 0.01); +14.1% double-count gap; 6-slide action plan</td>
+													<td>3 SQL scripts + SciPy SRM/power + live-formula Excel + 6-slide PPTX + 9 CI tests</td>
+													<td>+14.1% GA4 dupes ($87,114 gap); &chi;&sup2;=25.60 SRM fail; 34.0% power flag</td>
 													<td><a href="generic.html#project-attribution-audit">Case Study</a> &bull; <a href="https://github.com/nathanstuartculetta/attribution-srm-audit-playbook" target="_blank" rel="noopener noreferrer">Repo</a></td>
 												</tr>
 											</tbody>
@@ -269,8 +271,8 @@ def check_srm_zscore(control_n: int, variant_n: int, expected_ratio: float = 0.5
 
 								<!-- Section 4: Visual Proof Gallery -->
 								<section>
-									<h4>Visual Artifacts &amp; Benchmark Previews</h4>
-									<p>Diagnostic plots, before-and-after native slide comparisons, and cross-source audit readouts from the three pinned benchmark repositories. Click any preview to open full resolution.</p>
+									<h4>Programmatic Visual Artifacts &amp; Benchmark Outputs</h4>
+									<p>All three preview figures below are rendered programmatically via Matplotlib directly from verified code, SQL queries, and XML QA outputs (zero AI-generated mockups). Click any preview to open full resolution.</p>
 									<div class="box alt">
 										<div class="row gtr-50 gtr-uniform">
 											<div class="col-4 col-12-small">
@@ -278,12 +280,12 @@ def check_srm_zscore(control_n: int, variant_n: int, expected_ratio: float = 0.5
 												<p><strong>Fig 1:</strong> Verified PyTorch tensor memory &amp; FP16 stability benchmark (29.99 &rarr; 3.80 MB, &minus;87.3%).</p>
 											</div>
 											<div class="col-4 col-12-small">
-												<span class="image fit"><a href="images/slide-reconstruction.jpg" target="_blank" rel="noopener noreferrer"><img src="images/slide-reconstruction.jpg" alt="Before and after native PowerPoint slide reconstruction" /></a></span>
-												<p><strong>Fig 2:</strong> Static engineering screenshot vs. rebuilt native PPTX slide &amp; change log.</p>
+												<span class="image fit"><a href="images/slide-reconstruction-showcase.png" target="_blank" rel="noopener noreferrer"><img src="images/slide-reconstruction-showcase.png" alt="Programmatic Before-vs-After native PowerPoint slide reconstruction showcase" /></a></span>
+												<p><strong>Fig 2:</strong> Native PPTX reconstruction showcase (20/20 slides pass <code>python-pptx</code> QA, 54.0 min avg).</p>
 											</div>
 											<div class="col-4 col-12-small">
-												<span class="image fit"><a href="images/cross-source-attribution.jpg" target="_blank" rel="noopener noreferrer"><img src="images/cross-source-attribution.jpg" alt="GA4 versus CRM attribution variance and SRM diagnostic chart" /></a></span>
-												<p><strong>Fig 3:</strong> GA4 vs. CRM variance (+14.1% gap), SRM chi-square test &amp; 6-slide plan.</p>
+												<span class="image fit"><a href="images/attribution-srm-dashboard.png" target="_blank" rel="noopener noreferrer"><img src="images/attribution-srm-dashboard.png" alt="Programmatic GA4 vs CRM attribution variance, SRM chi-square test, and power audit dashboard" /></a></span>
+												<p><strong>Fig 3:</strong> SQL + SciPy audit dashboard (+14.1% GA4 dupes, $87,114 gap, &chi;&sup2;=25.60 SRM).</p>
 											</div>
 										</div>
 									</div>

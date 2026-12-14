@@ -107,7 +107,7 @@
 						<div class="inner">
 							<h2>Nathan Stuart Culetta</h2>
 							<p>Applied Data Scientist &amp; AI Evaluation Specialist<br />
-							PyTorch, Python &amp; SQL Verification &bull; RLHF / SFT Rubrics &bull; Multimodal Analytics<br />
+							PyTorch, Python &amp; SQL Verification &bull; RLHF / SFT Rubrics &bull; Multimodal QA<br />
 							Toronto, ON &mdash; HBSc Data Science &amp; CS, University of Toronto</p>
 							<ul class="actions special">
 								<li><a href="#two" class="button primary scrolly">View Benchmark Projects</a></li>
@@ -139,12 +139,12 @@
 					<section id="two" class="wrapper alt style2">
 						<!-- Project 1: ML Inference Stability Debugger -->
 						<section class="spotlight">
-							<div class="image"><a href="images/benchmark-diagnostic.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution empirically measured PyTorch benchmark plot"><img src="images/benchmark-diagnostic.png" alt="Empirically measured PyTorch MiniCausalTransformer benchmark showing tracked tensor memory cut from 29.99 MB to 3.80 MB (-87.3%), Step-1 autograd overhead cut -61.9%, Step-48 FP16 NaN eliminated, and 2.46x speedup" /></a></div>
+							<div class="image"><a href="images/benchmark-diagnostic.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution empirically measured PyTorch benchmark plot"><img src="images/benchmark-diagnostic.png" alt="Empirically measured PyTorch MiniCausalTransformer benchmark showing tracked tensor memory cut from 29.99 MB to 3.80 MB (-87.3%), Step-1 autograd overhead cut -61.9%, Step-48 FP16 NaN eliminated, and 105 automated checks passing" /></a></div>
 							<div class="content">
 								<h2>Reproducible PyTorch ML<br />
 								Inference Debugger</h2>
 								<p><strong>Problem:</strong> Isolate silent FP16 attention overflow (<code>NaN</code> logits), autograd graph retention leaks, and cross-run nondeterminism in transformer inference.<br />
-								<strong>Verified Result:</strong> Cut peak tracked tensor memory from 29.99 MB to 3.80 MB (&minus;87.3%) and Step-1 autograd overhead by &minus;61.9% with a 2.46x speedup, 0 NaNs, and 105/105 automated tests passing.</p>
+								<strong>Verified Result:</strong> Cut peak tracked tensor memory from 29.99 MB to 3.80 MB (&minus;87.3%) and Step-1 autograd overhead by &minus;61.9% (1.41x&ndash;2.46x faster across CPU builds), with 0 NaNs and 105/105 automated CI tests passing.</p>
 								<ul class="actions">
 									<li><a href="generic.html#project-ml-debugger" class="button primary small">Case Study</a></li>
 									<li><a href="https://github.com/nathanstuartculetta/ml-inference-stability-debugger" target="_blank" rel="noopener noreferrer" class="button small">GitHub Repo</a></li>
@@ -154,12 +154,12 @@
 
 						<!-- Project 2: Native PowerPoint Slide Reconstruction Benchmark -->
 						<section class="spotlight">
-							<div class="image"><a href="images/slide-reconstruction.jpg" target="_blank" rel="noopener noreferrer" title="Open full-resolution Slide Reconstruction Benchmark preview"><img src="images/slide-reconstruction.jpg" alt="Before-and-after slide reconstruction benchmark showing a low-resolution static architecture screenshot rebuilt into a clean native editable PowerPoint slide with change log" /></a></div>
+							<div class="image"><a href="images/slide-reconstruction-showcase.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution programmatic Before-vs-After Slide Reconstruction showcase"><img src="images/slide-reconstruction-showcase.png" alt="Programmatic Before-vs-After showcase of Slide 01 from the 20-slide native PowerPoint reconstruction benchmark passing 20/20 python-pptx QA checks with 0 flat pictures and 0 numeric typos" /></a></div>
 							<div class="content">
 								<h2>Native PowerPoint Slide<br />
 								Reconstruction Benchmark</h2>
-								<p><strong>Problem:</strong> Turn dense static screenshots of system architectures, A/B readouts, and budget variances into clean executive decks.<br />
-								<strong>Result:</strong> Delivered a 20-slide before-and-after native PPTX benchmark in under 75 minutes per slide, paired with structured change logs defending every layout edit and retained element.</p>
+								<p><strong>Problem:</strong> Rebuild dense static screenshots of engineering diagrams, A/B readouts, and budget variances into auditable, editable executive decks.<br />
+								<strong>Verified Result:</strong> Delivered a 20-slide native editable <code>.pptx</code> (190 shapes, 20 tables, 14 native charts, 0 flat pictures) at a 54.0-min average SLA (&lt;75 min ceiling), audited by a <code>python-pptx</code> QA validator with 25/25 CI tests passing.</p>
 								<ul class="actions">
 									<li><a href="generic.html#project-pptx-benchmark" class="button primary small">Case Study</a></li>
 									<li><a href="https://github.com/nathanstuartculetta/multimodal-pptx-slide-benchmark" target="_blank" rel="noopener noreferrer" class="button small">GitHub Repo</a></li>
@@ -169,12 +169,12 @@
 
 						<!-- Project 3: Cross-Source Attribution & Experimentation Audit -->
 						<section class="spotlight">
-							<div class="image"><a href="images/cross-source-attribution.jpg" target="_blank" rel="noopener noreferrer" title="Open full-resolution Cross-Source Attribution and SRM Audit preview"><img src="images/cross-source-attribution.jpg" alt="Cross-Source Attribution and Experimentation Audit Playbook showing chi-square SRM detection, +14.1% GA4 vs CRM double-counting gap, and 6-slide executive action plan" /></a></div>
+							<div class="image"><a href="images/attribution-srm-dashboard.png" target="_blank" rel="noopener noreferrer" title="Open full-resolution SQL and SciPy Attribution and SRM Audit dashboard"><img src="images/attribution-srm-dashboard.png" alt="Programmatic 3-panel Matplotlib dashboard showing +14.1% GA4 duplicate share, $87,114 revenue overestimate, onboarding chi-square 25.60 SRM failure, and 34.0% checkout test power" /></a></div>
 							<div class="content">
 								<h2>Cross-Source Attribution &amp;<br />
 								Experimentation Audit Playbook</h2>
-								<p><strong>Problem:</strong> Catch conversion double-counting, broken tracking parameters, and underpowered split tests across conflicting analytics exports.<br />
-								<strong>Result:</strong> Built a SQL, GA4, GSC, and Excel diagnostic workflow exposing a +14.1% conversion over-count and Sample-Ratio Mismatch (p &lt; 0.01), translated into a 6-slide executive action plan.</p>
+								<p><strong>Problem:</strong> Catch conversion double-counting, missing UTMs, Sample-Ratio Mismatches (SRM), and underpowered A/B tests across conflicting exports.<br />
+								<strong>Verified Result:</strong> Built runnable SQL + SciPy diagnostics isolating +14.1% GA4 duplicates ($87,114 gap, ROAS 2.39x &rarr; 1.97x), SRM (&chi;&sup2;=25.60, p&lt;0.01), and a 34.0%-power test, with a live-formula Excel workbook, 6-slide deck, and 9/9 CI tests.</p>
 								<ul class="actions">
 									<li><a href="generic.html#project-attribution-audit" class="button primary small">Case Study</a></li>
 									<li><a href="https://github.com/nathanstuartculetta/attribution-srm-audit-playbook" target="_blank" rel="noopener noreferrer" class="button small">GitHub Repo</a></li>
@@ -198,7 +198,7 @@
 								</li>
 								<li class="icon solid fa-terminal">
 									<h3>PyTorch &amp; ML Verification</h3>
-									<p>Built 40+ reproducible ML benchmarks cutting batch inference memory, verified PyTorch autograd &amp; FP16 stability harnesses, and cut Wealthsimple model sign-off from 2 days to 3.5 hours.</p>
+									<p>Built 40+ reproducible ML benchmarks cutting batch inference memory, verified PyTorch autograd &amp; FP16 stability harnesses (105 CI tests), and cut Wealthsimple sign-off from 2 days to 3.5 hours.</p>
 								</li>
 								<li class="icon solid fa-flask">
 									<h3>Experimentation &amp; Forecasting</h3>
@@ -206,7 +206,7 @@
 								</li>
 								<li class="icon solid fa-layer-group">
 									<h3>Multimodal Slide Reconstruction</h3>
-									<p>Rebuilt 145+ flat screenshots into native PPTX decks within 60&ndash;90 minute turnarounds with change logs, and cut Deloitte partner review rounds from 4 cycles to 1.5.</p>
+									<p>Rebuilt 145+ flat screenshots into native PPTX decks within 60&ndash;90 minute turnarounds with change logs, built a 25-test <code>python-pptx</code> QA gate, and cut Deloitte partner review rounds from 4 cycles to 1.5.</p>
 								</li>
 								<li class="icon solid fa-database">
 									<h3>Attribution &amp; RevOps Auditing</h3>
@@ -214,7 +214,7 @@
 								</li>
 								<li class="icon solid fa-file-excel">
 									<h3>Excel QA &amp; Remote SOP Systems</h3>
-									<p>Audited 30+ enterprise forecasting sheets for formula bugs and data leakage, and maintained 35+ plain-English SOPs at TouchBistro with record accuracy above 99%.</p>
+									<p>Audited 30+ enterprise forecasting sheets for formula bugs and data leakage, built live-formula Excel audit workbooks (<code>openpyxl</code>), and maintained 35+ SOPs at TouchBistro (&gt;99% accuracy).</p>
 								</li>
 							</ul>
 						</div>

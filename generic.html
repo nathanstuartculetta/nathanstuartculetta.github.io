@@ -123,7 +123,7 @@
 								<!-- CASE STUDY 1 -->
 								<section id="project-ml-debugger">
 									<h3>1. Reproducible PyTorch ML Inference Debugger</h3>
-									<p><em>Stack: Python, PyTorch (2.2.2+cu121), NumPy, Matplotlib, pytest, CLI Workflows, GitHub Actions CI</em></p>
+									<p><em>Stack: Python, PyTorch, NumPy, Matplotlib, pytest, CLI Workflows, GitHub Actions CI</em></p>
 									<span class="image fit"><a href="images/benchmark-diagnostic.png" target="_blank" rel="noopener noreferrer"><img src="images/benchmark-diagnostic.png" alt="Empirically measured PyTorch MiniCausalTransformer memory curve and summary bar chart" /></a></span>
 
 									<h4>Problem &amp; Data Scope</h4>
@@ -133,7 +133,7 @@
 									<p>Every patch is audited against the unmodified baseline across four empirically logged invariants in <code>benchmarks/verified_benchmark.json</code>: <strong>peak tracked tensor memory</strong> (measured byte-accurately via <code>torch.autograd.graph.saved_tensors_hooks</code> on CPU or <code>torch.cuda.max_memory_allocated()</code> on GPU), <strong>Step-1 single-pass autograd overhead</strong>, <strong>zero FP16 NaN/Inf occurrences</strong>, and <strong>100% deterministic output parity</strong> across repeated runs and 100 parameterized unit checks.</p>
 
 									<h4>Key Decisions &amp; Empirically Measured Result</h4>
-									<p>Wrapping inference in <code>torch.inference_mode()</code>, detaching scalar telemetry via <code>.item()</code>, upcasting attention logits to <code>float32</code> with clamping (<code>[-40, 40]</code>) before softmax, and locking RNG seeds cut peak tracked tensor memory from <strong>29.99 MB to 3.80 MB (&minus;87.3%)</strong>, cut Step-1 autograd overhead from <strong>9.97 MB to 3.80 MB (&minus;61.9%)</strong>, eliminated the step-48 FP16 <code>NaN</code> spike, delivered a <strong>2.46x</strong> runtime speedup (3.438s &rarr; 1.396s), and passed <strong>105/105 automated tests</strong> (100 deterministic attention cases + 5 regression/CLI checks).</p>
+									<p>Wrapping inference in <code>torch.inference_mode()</code>, detaching scalar telemetry via <code>.item()</code>, upcasting attention logits to <code>float32</code> with clamping (<code>[-40, 40]</code>) before softmax, and locking RNG seeds cut peak tracked tensor memory from <strong>29.99 MB to 3.80 MB (&minus;87.3%)</strong>, cut Step-1 autograd overhead from <strong>9.97 MB to 3.80 MB (&minus;61.9%)</strong>, eliminated the step-48 FP16 <code>NaN</code> spike, delivered a <strong>1.41x&ndash;2.46x</strong> runtime speedup across tested CPU builds, and passed <strong>105/105 automated CI tests</strong>.</p>
 
 									<h4>Where It Fails &amp; Next Steps</h4>
 									<p>On very short sequences or large parameter counts where static weights dominate VRAM, percentage savings from activation cleanup narrow relative to model size, and fused CUDA kernels can still exhibit minor floating-point ULP variance across different GPU architectures. In production, the <code>pytest</code> suite and a hardware-specific memory ceiling run as a gated CI check before any checkpoint or PyTorch upgrade merges to <code>main</code>.</p>
@@ -149,20 +149,20 @@
 								<!-- CASE STUDY 2 -->
 								<section id="project-pptx-benchmark">
 									<h3>2. Native PowerPoint Slide Reconstruction &amp; Change-Log Benchmark</h3>
-									<p><em>Stack: Microsoft PowerPoint (PPTX), Multimodal QA, Data Visualization, Change-Log Documentation</em></p>
-									<span class="image fit"><a href="images/slide-reconstruction.jpg" target="_blank" rel="noopener noreferrer"><img src="images/slide-reconstruction.jpg" alt="Side-by-side comparison of static raster architecture diagram rebuilt into a native editable PowerPoint slide with change log" /></a></span>
+									<p><em>Stack: Microsoft PowerPoint (PPTX), python-pptx, Matplotlib, Pillow, pytest, GitHub Actions CI</em></p>
+									<span class="image fit"><a href="images/slide-reconstruction-showcase.png" target="_blank" rel="noopener noreferrer"><img src="images/slide-reconstruction-showcase.png" alt="Programmatic Before-vs-After showcase of Slide 01 from the 20-slide native PowerPoint reconstruction benchmark" /></a></span>
 
 									<h4>Problem &amp; Data Scope</h4>
-									<p>Technical teams routinely paste flat screenshots of engineering diagrams, A/B test tables, and budget sheets into executive decks, leaving leadership with blurry visuals that cannot be edited or audited. Using 20 sanitized, synthetic business and engineering source images (zero confidential client data), this benchmark establishes a repeatable workflow for rebuilding flat images into clean, fully editable native PowerPoint slides.</p>
+									<p>Technical teams routinely paste flat screenshots of engineering diagrams, A/B test tables, and budget sheets into executive decks, leaving leadership with blurry visuals that cannot be edited or audited. Across 20 sanitized, synthetic enterprise scenarios (System Architectures, Experimentation &amp; A/B Readouts, Financial/SaaS Variances, and Attribution/QA Governance; zero confidential client data), this benchmark delivers a complete native <code>.pptx</code> deck paired with an XML-level QA validator.</p>
 
 									<h4>Baseline &amp; Metric Selection</h4>
-									<p>Each reconstructed slide is audited against the original static screenshot using a strict rubric: <strong>100% native editability</strong> (editable vector shapes, connectors, and native data tables), <strong>decision-focused executive action titles</strong>, <strong>zero numerical transcription errors</strong>, and a turnaround ceiling of <strong>under 75 minutes per slide</strong>.</p>
+									<p>Every reconstructed slide in <code>decks/reconstructed_20slide_benchmark.pptx</code> is programmatically audited via <code>python -m qa_validator.run</code> against five strict gates: <strong>zero embedded flat raster pictures</strong>, <strong>100% numeric token parity</strong> against <code>benchmarks/ground_truth_metrics.json</code>, <strong>decision-focused executive action titles</strong>, <strong>16:9 canvas bounds &amp; &ge;9 pt typography</strong>, and a turnaround ceiling of <strong>under 75 minutes per slide</strong>.</p>
 
-									<h4>Key Decisions &amp; Defensible Change Logs</h4>
-									<p>Every rebuilt slide ships with a structured Markdown change log documenting: (1) what was fixed for clarity or visual hierarchy, (2) how static headers were rewritten into executive action titles, and (3) why accurate original metrics or caveats were intentionally left untouched. This mirrors the auditable justification expected in multimodal AI rubric evaluation and management consulting reviews.</p>
+									<h4>Key Decisions &amp; Verified Audit Result</h4>
+									<p>All <strong>20/20 slides</strong> passed automated QA (190 native shapes, 20 editable tables, 14 native PowerPoint charts, <strong>0 flat pictures</strong>, and <strong>0 missing numeric tokens</strong>) at a logged average turnaround of <strong>54.0 min/slide</strong> (44&ndash;68 min). Every slide ships with a structured Markdown change log in <code>changelogs/slide_01_to_20_changelog.md</code>, and <strong>25/25 CI tests</strong> include 3 negative defect traps proving the auditor catches injected screenshots, numeric typos, and out-of-bounds shapes.</p>
 
 									<h4>Where It Fails &amp; Next Steps</h4>
-									<p>Dense legacy system diagrams with 30+ interlocking nodes cannot be compressed onto a single executive slide without losing engineering specificity; in those cases, the change log explicitly recommends splitting the content into an executive summary slide plus a technical appendix. Next step: automate basic font, color-contrast, and numerical-parity checks using Python <code>python-pptx</code> validation scripts.</p>
+									<p>Dense legacy system diagrams with 30+ interlocking nodes cannot fit cleanly on a single 16:9 slide without breaking legibility (&lt;9 pt); in those cases, the rubric splits the content into an executive summary slide plus a technical appendix. Next step: pair XML checks with LibreOffice/PDF visual-overlap diffing in CI.</p>
 
 									<ul class="actions">
 										<li><a href="https://github.com/nathanstuartculetta/multimodal-pptx-slide-benchmark" target="_blank" rel="noopener noreferrer" class="button primary small">Inspect GitHub Repository</a></li>
@@ -175,20 +175,20 @@
 								<!-- CASE STUDY 3 -->
 								<section id="project-attribution-audit">
 									<h3>3. Cross-Source Attribution &amp; Experimentation Audit Playbook</h3>
-									<p><em>Stack: SQL, Google Analytics 4 (GA4), Google Search Console (GSC), Excel, Statistical Inference</em></p>
-									<span class="image fit"><a href="images/cross-source-attribution.jpg" target="_blank" rel="noopener noreferrer"><img src="images/cross-source-attribution.jpg" alt="Cross-Source Attribution and Experimentation Audit Playbook dashboard showing SRM chi-square test and GA4 vs CRM gap" /></a></span>
+									<p><em>Stack: SQL (SQLite/ANSI), Python, Pandas, SciPy, Matplotlib, openpyxl (Excel), python-pptx, pytest</em></p>
+									<span class="image fit"><a href="images/attribution-srm-dashboard.png" target="_blank" rel="noopener noreferrer"><img src="images/attribution-srm-dashboard.png" alt="Programmatic 3-panel Matplotlib dashboard showing GA4 vs CRM conversion gap, onboarding SRM failure, and checkout statistical power audit" /></a></span>
 
 									<h4>Problem &amp; Data Scope</h4>
-									<p>Marketing and product teams often make budget or launch decisions from conflicting dashboards&mdash;where GA4 over-counts conversions due to cross-domain tag errors or an A/B test looks significant despite broken randomization. Built on realistic synthetic exports across GA4, GSC, paid ad spend, and CRM closed-won revenue tables, this playbook enforces chronological data splits and explicit checks against lookahead data leakage.</p>
+									<p>Marketing and product teams often make budget or launch calls from conflicting dashboards&mdash;where GA4 double-counts conversions due to cross-domain tag errors or an A/B test looks significant despite broken randomization. Built on five deterministic synthetic Q4 CSV exports (<code>seed=42</code>: 14,240 GA4 events, 12,230 CRM closed-won orders, paid media spend, 12 GSC landing pages, and 116,000 A/B assignments across 2 experiments), this playbook runs three SQL scripts in SQLite with explicit checks against lookahead data leakage (<code>conversion_date &lt; assigned_date</code>).</p>
 
 									<h4>Baseline &amp; Metric Selection</h4>
-									<p>Raw platform-reported conversions and unvalidated p-values serve as the baseline. The audit layers three guardrails: <strong>CRM revenue variance reconciliation (%)</strong>, <strong>chi-square Sample-Ratio Mismatch (SRM) tests</strong>, and <strong>statistical power / minimum detectable effect (MDE) checks</strong>. Shipping a feature or scaling ad spend on a biased split test is typically more expensive than pausing rollout for a 24-hour instrumentation fix.</p>
+									<p>Raw platform-reported conversions and unvalidated p-values serve as the baseline. The playbook layers three statistical guardrails: <strong>CRM revenue &amp; ROAS reconciliation</strong>, <strong>Pearson chi-square Sample-Ratio Mismatch (SRM) tests</strong> (&alpha;=0.01), and <strong>two-proportion z-test power analysis</strong> (80% power target at 5% relative MDE). Scaling ad spend or shipping a feature on a biased split test is typically far costlier than pausing rollout for a tracking fix.</p>
 
-									<h4>Key Decisions &amp; Executive Translation</h4>
-									<p>On the benchmark dataset (100,000 experiment users and 14,240 GA4-reported transactions), the playbook flags an onboarding SRM failure (<strong>chi-square = 25.56, p &lt; 0.01</strong>) and isolates a <strong>+14.1% conversion double-counting gap</strong> ($84,300 attributed revenue overestimate vs. 12,230 CRM-verified purchases), feeding directly into a concise <strong>6-slide executive action plan</strong>.</p>
+									<h4>Key Decisions &amp; Empirically Verified Findings</h4>
+									<p>Live SQL and SciPy diagnostics in <code>benchmarks/audit_summary.json</code> isolate <strong>+2,010 GA4 duplicate events (+14.12% of GA4 / +16.43% over CRM)</strong> totaling <strong>$87,114.06</strong> in overestimated revenue (dropping blended Paid ROAS from <strong>2.39x to 1.97x</strong>, and Paid Social from 2.22x to 1.62x) plus <strong>961 missing UTM events (6.75%)</strong>. On experimentation, <code>exp_onboarding_v2</code> (N=100,000; 49,200 vs. 50,800) fails SRM (<strong>&chi;&sup2; = 25.60, p = 4.20e-07</strong>, 0 leakage rows), while <code>exp_checkout_v1</code> (N=16,000) passes SRM but reaches only <strong>34.0% power</strong> (requiring 26,166 users/arm). All findings export automatically to a <strong>live-formula 3-tab Excel workbook</strong>, a <strong>6-slide native PowerPoint action plan</strong>, and pass <strong>9/9 automated CI tests</strong>.</p>
 
 									<h4>Where It Fails &amp; Next Steps</h4>
-									<p>Synthetic datasets cannot capture offline sales touches, cookie-consent drop-offs across jurisdictions, or true gross-margin variance by channel. In a live stack, these SQL reconciliation queries and SRM checks would run on a weekly automated schedule with alert thresholds routed to RevOps and analytics leads.</p>
+									<p>Synthetic CSVs cannot capture offline sales touches, regional cookie-consent opt-outs (e.g., Quebec Law 25 / GDPR), or true gross-margin variance across channels. In production, <code>sql/01</code>&ndash;<code>03</code> would run in a scheduled weekly dbt/Airflow check alerting RevOps whenever SRM <code>p &lt; 0.01</code> or GA4-vs-CRM variance exceeds 2.0%.</p>
 
 									<ul class="actions">
 										<li><a href="https://github.com/nathanstuartculetta/attribution-srm-audit-playbook" target="_blank" rel="noopener noreferrer" class="button primary small">Inspect GitHub Repository</a></li>
@@ -199,7 +199,7 @@
 								<hr />
 
 								<h4>Next: Inspect Full Metrics, Rubric Standards &amp; Technical Stack</h4>
-								<p>Review the structured benchmark tables, career QA metrics, sample verification snippets, and visual comparison gallery on the reference page.</p>
+								<p>Review the structured benchmark tables, career QA metrics, sample verification snippets, and visual proof gallery on the reference page.</p>
 								<ul class="actions">
 									<li><a href="elements.html" class="button primary">Benchmarks, Rubrics &amp; Stack</a></li>
 									<li><a href="index.html" class="button">Back to Home</a></li>
